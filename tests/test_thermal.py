@@ -1,7 +1,6 @@
 import base64
 from copy import deepcopy
 import json
-import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -223,12 +222,14 @@ class ThermalTests(unittest.TestCase):
     def test_net_handoff_is_delegated_to_shared_sdk(self):
         target = self.root / "capture.json"
         save_new(target, self.ingest())
-        output = self.root / "net.json"
-        with patch("notation_thermallink.cli.retain_capture", return_value={"test_double": True}) as retain:
-            self.assertEqual(main(["export-net", str(target), "--output", str(output),
-                                   "--dataset-id", "synthetic", "--recorded-at", "2026-01-01T12:02:00+00:00"]), 0)
-            self.assertEqual(retain.call_args.kwargs["dataset_id"], "synthetic")
-            self.assertEqual(parse_json(output.read_bytes()), {"test_double": True})
+        for command in ("net-export", "export-net"):
+            with self.subTest(command=command):
+                output = self.root / (command + ".json")
+                with patch("notation_thermallink.cli.retain_capture", return_value={"test_double": True}) as retain:
+                    self.assertEqual(main([command, str(target), "--output", str(output),
+                                           "--dataset-id", "synthetic", "--recorded-at", "2026-01-01T12:02:00+00:00"]), 0)
+                    self.assertEqual(retain.call_args.kwargs["dataset_id"], "synthetic")
+                    self.assertEqual(parse_json(output.read_bytes()), {"test_double": True})
 
 
 if __name__ == "__main__":

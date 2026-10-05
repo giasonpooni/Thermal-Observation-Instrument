@@ -7,13 +7,13 @@ The reference NET API is commit [`bbbfd9b01c1f398ff4513330c8d858d2fbb0a241`](htt
 With a compatible NET build installed:
 
 ```sh
-thermallink export-net captures/synthetic.json \
+thermallink net-export captures/synthetic.json \
   --dataset-id thermal-synthetic \
   --recorded-at 2026-01-01T12:02:00+00:00 \
   --output captures/synthetic.net.json
 ```
 
-`--revision` defaults to 1 and must be positive. `--parent-source-id` is optional; subsequent-revision rules are owned by NET. The adapter validates the ThermalLink capture before asking the shared SDK to call NET's `ciw.control_contracts.artifact`, `validate_artifact`, and `ciw.data_sources.retain_record`.
+`net-export` is the common Link-family spelling; `export-net` remains an alias. `--revision` defaults to 1 and must be positive. `--parent-source-id` is optional; subsequent-revision rules are owned by NET. The adapter validates the ThermalLink capture before asking the shared SDK to call NET's `ciw.control_contracts.artifact`, `validate_artifact`, and `ciw.data_sources.retain_record`.
 
 The complete capture, including original bytes, is retained in native metadata by the shared SDK. This is a local API handoff and create-only file export, not a server upload or a claim that NET has accepted a measurement for a particular purpose. If NET APIs are unavailable, the CLI fails with a clear error rather than substituting fabricated evidence.
 

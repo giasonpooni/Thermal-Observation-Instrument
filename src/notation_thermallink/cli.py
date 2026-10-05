@@ -22,7 +22,7 @@ def main(argv=None):
     ingest.add_argument("--output", required=True)
     inspect = commands.add_parser("inspect", help="Validate and summarize an existing capture")
     inspect.add_argument("capture")
-    export = commands.add_parser("export-net", help="Ask optional installed NET APIs to retain a validated capture")
+    export = commands.add_parser("net-export", aliases=["export-net"], help="Ask optional installed NET APIs to retain a validated capture")
     export.add_argument("capture")
     export.add_argument("--output", required=True)
     export.add_argument("--dataset-id", required=True)
@@ -34,7 +34,7 @@ def main(argv=None):
         if args.command == "ingest":
             capture = ingest_manifest(args.manifest)
             save_new(args.output, capture)
-        elif args.command == "export-net":
+        elif args.command in {"net-export", "export-net"}:
             capture = _load(args.capture)
             native = retain_capture(capture, dataset_id=args.dataset_id, recorded_at=args.recorded_at,
                                     revision=args.revision, parent_source_id=args.parent_source_id)
