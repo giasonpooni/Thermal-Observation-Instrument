@@ -1,0 +1,26 @@
+{
+  "schema": "notation.thermal.manifest.v1",
+  "capture_id": "thermal-synthetic-001",
+  "captured_at": "2026-01-01T12:01:00+00:00",
+  "context": {
+    "instrument": {"id": "synthetic-thermal-instrument", "description": "No physical instrument used"},
+    "clock": {"id": "synthetic-clock", "time_scale": "UTC", "description": "Fixture timestamps, not a synchronized hardware clock"},
+    "asset": {"id": "synthetic-asset-001", "description": "Imaginary process enclosure"},
+    "location": {"id": "synthetic-location-001", "description": "Imaginary test bench"},
+    "procedure": null,
+    "calibration": null,
+    "uncertainty": null,
+    "environment": {"notes": "Synthetic conditions only; no environmental measurement"},
+    "source_kind": "simulated"
+  },
+  "sources": [
+    {"source_id": "contact-log", "path": "contact.csv", "media_type": "text/csv", "role": "contact_record"},
+    {"source_id": "radiometric-original", "path": "original-radiometric.bin", "media_type": "application/octet-stream", "role": "original_radiometric"},
+    {"source_id": "palette-reference", "path": "palette.svg", "media_type": "image/svg+xml", "role": "visual_reference"}
+  ],
+  "observations": [
+    {"observation_id": "contact-001", "source_id": "contact-log", "observed_at": "2026-01-01T12:00:00+00:00", "clock_id": "synthetic-clock", "kind": "contact_temperature", "temperature": 21.5, "unit": "degC"},
+    {"observation_id": "contact-002", "source_id": "contact-log", "observed_at": "2026-01-01T12:00:01+00:00", "clock_id": "synthetic-clock", "kind": "contact_temperature", "temperature": 294.75, "unit": "K"},
+    {"observation_id": "radiometric-001", "source_id": "radiometric-original", "observed_at": "2026-01-01T12:00:02+00:00", "clock_id": "synthetic-clock", "kind": "radiometric_reference"}
+  ]
+}
