@@ -1,4 +1,4 @@
-# hermal Observation Instrument
+# Thermal Observation Instrument
 
 **Thermal observations with their evidence intact.**
 
