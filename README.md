@@ -1,4 +1,4 @@
-# Notation ThermalLink
+# hermal Observation Instrument
 
 **Thermal observations with their evidence intact.**
 
